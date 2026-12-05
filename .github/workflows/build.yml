@@ -1,0 +1,16 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar com PS2SDK
+        run: docker run --rm -v "$PWD":/src -w /src ps2dev/ps2dev:latest sh -c "make"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-elf
+          path: game.elf
+          
